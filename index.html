@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anshika ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffeef2;
+            --dark-pink: #c9184a;
+        }
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: var(--soft-pink);
+            font-family: 'Arial', sans-serif; overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Music Button */
+        #music-control {
+            position: fixed; top: 20px; right: 20px;
+            background: white; border-radius: 50%; width: 45px; height: 45px;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; z-index: 100;
+        }
+
+        /* Floating Hearts */
+        .heart-bg {
+            position: absolute; top: -10px; color: var(--primary-pink);
+            font-size: 20px; animation: float 5s linear infinite;
+            z-index: -1; user-select: none;
+        }
+        @keyframes float {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Envelope Styling */
+        #envelope-container { text-align: center; cursor: pointer; }
+        .envelope {
+            width: 160px; height: 110px; background: #ff758f;
+            position: relative; border-radius: 0 0 5px 5px; margin: 0 auto;
+        }
+        .envelope::before {
+            content: ""; position: absolute; top: -55px; left: 0;
+            border-left: 80px solid transparent; border-right: 80px solid transparent;
+            border-bottom: 55px solid #ff758f;
+        }
+        .heart-seal {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            color: white; font-size: 35px;
+        }
+
+        /* Message Letter */
+        #letter-content {
+            display: none; background: white; padding: 25px;
+            width: 85%; max-width: 400px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center;
+        }
+        .romantic-text { color: #444; line-height: 1.6; font-size: 1rem; font-style: italic; }
+
+        /* Photo Styling */
+        .couple-photo {
+            width: 100%; max-width: 250px; border-radius: 15px;
+            margin: 15px 0; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Proposal Section */
+        #proposal-section { display: none; text-align: center; width: 100%; }
+        h1 { color: var(--dark-pink); margin: 15px; font-size: 1.8rem; }
+        .btn-wrapper { margin-top: 20px; height: 100px; position: relative; width: 100%; }
+
+        button {
+            padding: 15px 35px; font-size: 1.2rem; border: none;
+            border-radius: 50px; cursor: pointer; font-weight: bold;
+        }
+        #yesBtn { background-color: var(--primary-pink); color: white; }
+        #noBtn { background-color: #6c757d; color: white; position: absolute; left: 50%; transform: translateX(20px); }
+
+        #success-screen { display: none; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2025/10/27/audio_107d34d33d.mp3?filename=love-romantic-music-412707.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <div id="envelope-container" onclick="showLetter()">
+        <div class="envelope"><div class="heart-seal">❤️</div></div>
+        <h2 style="color: var(--dark-pink); margin-top: 25px;">For Anshika...</h2>
+    </div>
+
+    <div id="letter-content">
+        <div class="romantic-text">
+            "Thank you for being the best part of my day, every single day. I know I don’t always say it enough, but I am so incredibly lucky to have you by my side. You’re smart, you’re gorgeous, and you’re honestly way out of my league—but I’m definitely not pointing that out to you today!<br><br>
+            Just know that I’ve always got your back, I’m always in your corner, and I’m always going to be your biggest fan. I love you so much."
+        </div>
+        <button style="margin-top:15px; background:var(--primary-pink); color:white; border-radius:20px; padding:10px 20px;" onclick="showProposal()">Click here ❤️</button>
+    </div>
+
+    <div id="proposal-section">
+        <img src="https://i.ibb.co/v6npLK78/IMG-7800.jpg" class="couple-photo" alt="Anshika & You">
+        <h1>Anshika, will you be my Valentine?</h1>
+        <div class="btn-wrapper">
+            <button id="yesBtn" onclick="celebrate()">YES! ❤️</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <h1 style="font-size: 2.5rem;">Yay! 🥰</h1>
+        <p style="font-size: 1.5rem; color: var(--dark-pink);">I love you, Anshika!</p>
+        <div style="font-size: 3rem;">💖🎉✨</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById('music-control').innerHTML = '⏸️';
+            } else {
+                music.pause();
+                document.getElementById('music-control').innerHTML = '🎵';
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function showLetter() {
+            // Auto-start music when she interacts with the envelope
+            music.play();
+            document.getElementById('music-control').innerHTML = '⏸️';
+            
+            document.getElementById('envelope-container').style.display = 'none';
+            document.getElementById('letter-content').style.display = 'block';
+        }
+
+        function showProposal() {
+            document.getElementById('letter-content').style.display = 'none';
+            document.getElementById('proposal-section').style.display = 'block';
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            let yesBtn = document.getElementById('yesBtn');
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 2) + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('proposal-section').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
